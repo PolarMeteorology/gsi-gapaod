@@ -1,0 +1,102 @@
+--- a/setupaod.f90
++++ b/setupaod.f90
+@@ -46,6 +46,7 @@
+   use mpeu_util, only: die,perr
+   use kinds, only: r_kind,r_single,i_kind
+   use crtm_spccoeff, only: sc
++  use grid_aod_spectral, only: begin_aod_550, end_aod_550
+   use obsmod, only: ianldate,mype_diaghdr,nchan_total, &
+            dplat,obsdiags,obsptr,lobsdiagsave,lobsdiag_allocated,&
+            dirname,time_offset
+@@ -103,6 +104,7 @@
+ 
+   real(r_single) freq4,pol4,wave4,varch4
+   real(r_kind) errinv,useflag
++  real(r_kind) saved_aod_spectrum(2)
+   real(r_kind) trop5,pangs
+   real(r_kind) cenlon,cenlat,slats,slons,dtime
+   real(r_kind) val_obs
+@@ -177,7 +179,25 @@
+   idbcf     = 11 ! index of deep blue confidence flag
+ 
+ ! Determine cloud & aerosol usages in radiance assimilation
+-  call radiance_obstype_search(obstype,radmod)
++  ! Compatibility repair for DTC 3.7's empty aerosol initialization stub.
++  ! Match MODIS AOD flags in NCAR/GSI radiance_parameter_aerosol_init
++  ! (2018-10-31 Wei/Martin fix). AOD uses aerosol optics, not cloud radiances.
++  ! The radiance path and CRTM AOD operator itself are unchanged.
++  if (trim(obstype) == 'modis_aod' .or. trim(obstype) == 'grid_aod') then
++     radmod%rtype = obstype
++     radmod%nchannel = nchanl
++     radmod%cld_sea_only = .false.
++     radmod%ex_obserr = ' '
++     radmod%ex_biascor = .false.
++     radmod%cld_effect = .false.
++     radmod%lcloud_fwd = .false.
++     radmod%lallsky = .false.
++     radmod%laerosol_fwd = .true.
++     radmod%laerosol = .true.
++     nullify(radmod%lcloud4crtm,radmod%laerosol4crtm,radmod%cclr,radmod%ccld)
++  else
++     call radiance_obstype_search(obstype,radmod)
++  endif
+ 
+ ! Initialize channel related information
+   tnoise = r1e10
+@@ -234,6 +254,12 @@
+ 
+ ! Initialize radiative transfer
+   call init_crtm(init_pass,mype_diaghdr(is),mype,nchanl,isis,obstype,radmod)
++  ! Scoped monochromatic operator: no coefficient files are changed.
++  ! The adapter is NOT permitted on the MODIS/radiance branches.
++  if (trim(obstype)=='grid_aod') then
++     call begin_aod_550(sensorindex,saved_aod_spectrum)
++     write(6,*) 'GRID_AOD_OPERATOR monochromatic_nm=550; carrier=v.modis_terra; NOT satellite origin'
++  endif
+ 
+ ! If diagnostic file requested, open unit to file and write header.
+   if (aero_diagsave) then
+@@ -304,7 +330,16 @@
+            aod_obs(i) = data_s(i+nreal,n)
+         end do
+ 
+-        if ( .not. l_aoderr_table ) then
++        if (trim(obstype)=='grid_aod') then
++           ! Slots 12/13 carry externally supplied sigma and wavelength.
++           ! Deliberately do NOT apply the MODIS land/ocean error recipe.
++           if (nreal/=13) call die(myname,'Invalid grid_aod record layout')
++           if (abs(data_s(13,n)-1.e7_r_kind/sc(sensorindex)%wavenumber(4))>0.01_r_kind) &
++              call die(myname,'grid_aod wavelength differs from explicit operator band')
++           tnoise=r1e10
++           if (data_s(12,n)<=zero) call die(myname,'Invalid external AOD sigma')
++           tnoise(4)=data_s(12,n)
++        else if ( .not. l_aoderr_table ) then
+ !          set observation error
+            select case ( nint(styp) )
+               case ( 0 )        ! water
+@@ -337,6 +372,7 @@
+ ! We currently go through the rest of the QC steps, ensuring that the diagnostic
+ ! files are populated, but this could be changed if it causes problems.
+         if (error_status /=0) then
++           if (trim(obstype)=='grid_aod') call die(myname,'CRTM failed for product AOD')
+            id_qc(1:nchanl) = ifail_crtm_qc
+            varinv(1:nchanl) = zero
+         endif
+@@ -349,7 +385,8 @@
+         do i = 1, nchanl
+            aod(i) = aod_obs(i) - total_aod(i)
+            error0(i)     = tnoise(i)
+-           if(aod_obs(i)>zero .and. tnoise(i) < 1.e4_r_kind .or. (iuse_aero(ich(i))==-1  &
++           if((aod_obs(i)>zero.or.(trim(obstype)=='grid_aod'.and.aod_obs(i)==zero)) &
++              .and. tnoise(i) < 1.e4_r_kind .or. (iuse_aero(ich(i))==-1  &
+               .and. aero_diagsave))then
+               varinv(i)     = val_obs/tnoise(i)**2
+            else
+@@ -635,6 +672,7 @@
+      close(4)
+   endif
+ 
++  if (trim(obstype)=='grid_aod') call end_aod_550(sensorindex,saved_aod_spectrum)
+   call destroy_crtm
+ 
+ ! End of routine

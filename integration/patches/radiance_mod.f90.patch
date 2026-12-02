@@ -1,0 +1,62 @@
+--- a/radiance_mod.f90
++++ b/radiance_mod.f90
+@@ -223,6 +223,24 @@
+        if (n_aerosols_jac >0) then
+           allocate(aerosol_names_jac(n_aerosols_jac))
+           call gsi_chemguess_get ( 'aerosols_4crtm_jac::3d', aerosol_names_jac, ier)  
++          ! GOCART forward optics already partitions P25 into dust1/dust2.
++          ! Carry its chain-rule derivative as an extra analysis variable;
++          ! P25 is NOT a fifteenth CRTM optical aerosol.
++          ! This routine precedes CHEM namelist initialization in GSI 3.7.
++          ! Detect the P25 mapping from anavinfo names, not a not-yet-read flag.
++          if (indx_p25>0 .and. &
++              getindex(aerosol_names_jac,'p25')<1) then
++             ! The legacy Set_CRTM_Aerosol mapper requires P25 last and
++             ! otherwise identical actual/forward/Jacobian ordering.
++             if (indx_p25/=n_actual_aerosols .or. &
++                 n_aerosols_fwd/=n_actual_aerosols-1 .or. &
++                 n_aerosols_jac/=n_aerosols_fwd) error stop 'Unsupported GOCART P25 ordering'
++             if (any(aerosol_names_fwd/=aerosol_names(:n_aerosols_fwd)) .or. &
++                 any(aerosol_names_jac/=aerosol_names_fwd)) error stop 'GOCART aerosol names differ'
++             if (indx_dust1<1.or.indx_dust2<1) error stop 'P25 requires dust1 and dust2'
++             aerosol_names_jac=[character(len=20) :: aerosol_names_jac,'p25']
++             n_aerosols_jac=n_aerosols_jac+1
++          endif
+        end if
+     endif
+ 
+@@ -316,6 +334,7 @@
+     use radinfo, only: nusis,jpch_rad,icloud4crtm,iaerosol4crtm
+     use obsmod, only: ndat,dtype,dsis
+     use gsi_io, only: verbose
++    use chemmod, only: laeroana_gocart
+     implicit none
+ 
+     logical :: first,diffistr,found
+@@ -348,12 +367,16 @@
+     end if
+ 
+     if (iaerosol_fwd .and. all(iaerosol4crtm<0)) then
+-       iaerosol_fwd=.false.
+        iaerosol=.false.
+-       n_aerosols_fwd=0
+-       n_aerosols_jac=0   
+-       aerosol_names_fwd=' '
+-       aerosol_names_jac=' '
++       ! NCAR/GSI compatibility fix: absence of aerosol radiances must not
++       ! clear the GOCART aerosol counts used by the separate AOD operator.
++       if (.not. laeroana_gocart) then
++          iaerosol_fwd=.false.
++          n_aerosols_fwd=0
++          n_aerosols_jac=0
++          aerosol_names_fwd=' '
++          aerosol_names_jac=' '
++       end if
+     end if
+ 
+     if (iallsky .and. all(icloud4crtm<1)) then
+@@ -1014,4 +1037,3 @@
+   end subroutine radiance_ex_biascor_2
+ 
+ end module radiance_mod
+-

@@ -1,0 +1,77 @@
+{
+  "scope": "Pointers and locally computed hashes only; not publisher signatures; no automatic download/extraction",
+  "archives": {
+    "comGSIv3.7_EnKFv1.3.tar.gz": {
+      "url": "https://ftp.cptec.inpe.br/pesquisa/das/carlos.bastarz/GSITutorialDTC/comGSIv3.7_EnKFv1.3.tar.gz",
+      "bytes": 17933340,
+      "sha256": "2df19bcfbe29242b13bbdcaaecbc954c62b812b447937d1420b93c02f6f215a2",
+      "publisher_checksum_available": false
+    },
+    "chemdata.tar.gz": {
+      "url": "https://ftp.cptec.inpe.br/pesquisa/das/carlos.bastarz/GSITutorialDTC/data/chemdata.tar.gz",
+      "bytes": 399247735,
+      "sha256": "362a27d95f1242b2ccdb1dd3adafe868cb25bbbe095b6792c50def399c915d6d",
+      "publisher_checksum_available": false
+    },
+    "CRTM_v2.3.0.tar.gz": {
+      "url": "https://ftp.cptec.inpe.br/pesquisa/das/carlos.bastarz/GSITutorialDTC/data/CRTM_v2.3.0.tar.gz",
+      "bytes": 1218314195,
+      "sha256": "756464f7843c0bef24c8e5460aa974c338a0250bee5b57a2db822893d5a17b09",
+      "publisher_checksum_available": false
+    }
+  },
+  "official_modis_tau": {
+    "url": "https://ftp.emc.ncep.noaa.gov/jcsda/CRTM/REL-2.3.0/crtm_v2.3.0.tar.gz",
+    "files": [
+      {
+        "member": "REL-2.3.0/fix/TauCoeff/ODAS/Big_Endian/v.modis_terra.TauCoeff.bin",
+        "name": "v.modis_terra.TauCoeff.bin",
+        "bytes": 12620,
+        "sha256": "e56c1b7153bb31c1a3f95a244c0d440fa573f4791efd62e61614617e86e46944"
+      },
+      {
+        "member": "REL-2.3.0/fix/TauCoeff/ODAS/Big_Endian/v.modis_aqua.TauCoeff.bin",
+        "name": "v.modis_aqua.TauCoeff.bin",
+        "bytes": 12644,
+        "sha256": "060398def14cb37879b010eb840d8ba10b9166a2828a92ad1c6d9068fcb7fa4a"
+      }
+    ],
+    "archive_fully_downloaded": true,
+    "publisher_checksum_verified": false,
+    "content_length": 2591922649,
+    "complete": true,
+    "elapsed_seconds": 10.765383549965918
+  },
+  "fixture_inputs_sha256": {
+    "wrf_inout": "4cb9e418d8721c465e53fceb2ae71f0e462a9f862140dd753bbf40e5eb4e7419",
+    "anavinfo": "87b7b1b4c6bdb48652a5373f391518ed3c20eea374cfd759729a53fba5cbdca8",
+    "berror_stats": "2a392fde918eac4b337651d108990f4d3e6df7a565e473390833126f25259ce4",
+    "berror_stats_chem": "2a392fde918eac4b337651d108990f4d3e6df7a565e473390833126f25259ce4",
+    "satbias_angle": "c375a30d7a397cbf61edfc3ee42b6cfc6fefc1c61bc0904d10c4424273cd39d7",
+    "satinfo": "ae9a53d794d8175baf97f0756844164528bc8394d8c5fc3cc292eb3a47c99be1",
+    "convinfo": "8e5c9760f6138d4322b9861a12ae6cb319212457e9138b5b9d42e512096d0d07",
+    "ozinfo": "71dc343458413e75d7bd42dfad7312cf331e145b18e434a257872fbca2178278",
+    "pcpinfo": "6bebe374d734b784f024f7b4ddc059f83525f022850dff8de20e0666f0c67a09",
+    "errtable": "18835c67a8399b4545a4694d29918e4cbb952e93ecf238b0fb2ff38a01017a56",
+    "aeroinfo": "b265e5c26a7547460004891f262d7105209ab8895ce169e64641be95568fae3d",
+    "prepobs_prep.bufrtable": "4608e57e626a7487744f8b1d6cf316a934d135b0e0b8bf1e46cf5c9dcebe19f0",
+    "satbias_in": "8d128bbe960a3dee29986aa3bb6bb886a1d9392b9823d28d16400dce42294083",
+    "satbias_pc_in": "8d128bbe960a3dee29986aa3bb6bb886a1d9392b9823d28d16400dce42294083",
+    "v.modis_terra.SpcCoeff.bin": "4620ad5f4f8e141b341e3a84774b62115092c79d81486aa72d9762620aece878",
+    "v.modis_terra.TauCoeff.bin": "e56c1b7153bb31c1a3f95a244c0d440fa573f4791efd62e61614617e86e46944",
+    "NPOESS.VISland.EmisCoeff.bin": "0f96fa7e77cb2092723d98061dde12a81973cc7c26052ef9e7e55ff404d8e1b7",
+    "Nalli.IRwater.EmisCoeff.bin": "65e9f77df51c078bd5391fa4ce1ffb62a06ccf07bd20e42a90f79d434881b246",
+    "NPOESS.VISsnow.EmisCoeff.bin": "e6e28f2a4b3f25abf1d4ab8850db98fe2188cea844a0b31c9afbbe461be1d6b0",
+    "NPOESS.IRice.EmisCoeff.bin": "0a92cd70f9acad6c6f01353803ce9426d19672bbd3d09557300d01e248c3d3da",
+    "FASTEM6.MWwater.EmisCoeff.bin": "3a5c257889215550865ea106c9f6c97c81deadcaf500f0aaf397b8f396985cd1",
+    "NPOESS.IRsnow.EmisCoeff.bin": "218119832bdc2315804737238c71c581696ae2fafe81cea6746dc3c48cd73e4a",
+    "NPOESS.VISice.EmisCoeff.bin": "f2a1c5283844dbeac361146acdab79e2889379d3ec22548f133e1473abefe24d",
+    "v.modis_aqua.SpcCoeff.bin": "9f73685b8d6b91742ab46058d8be0851330816aa1caea2a81419eb664b9e4fc0",
+    "v.modis_aqua.TauCoeff.bin": "060398def14cb37879b010eb840d8ba10b9166a2828a92ad1c6d9068fcb7fa4a",
+    "AerosolCoeff.bin": "1139abf2804c6e3d7b7f8275f466c08093817728cdbc340af2703297640ed74c",
+    "CloudCoeff.bin": "c712e56143d01f035695665f89379b95274175a89be3a4f2104addb706a3105d",
+    "NPOESS.VISwater.EmisCoeff.bin": "b67a883fee04dedfe122a115d1f224992af054d9534c05c91c8b787c18412b2f",
+    "NPOESS.IRland.EmisCoeff.bin": "8ff655945832594ff6e8dda40103ac959f161f76a4109de75ff4453149de873e",
+    "template": "2447540198cbd2715319526e65d8336d5a97d1664d8d0bcf4bd925093f82a639"
+  }
+}

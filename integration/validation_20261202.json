@@ -1,0 +1,166 @@
+{
+  "date_utc": "2026-12-02",
+  "scope": "Fresh isolated recompile/relink and synthetic full-GSI regression, NOT an atmospheric forecast or clean bootstrap",
+  "upstream_archive_baselines_verified": true,
+  "compiler": "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "crtm_version": "v2.3.0",
+  "overlay_sources_sha256": {
+    "grid_aod_spectral.f90": "20d4c8aea488254d67fefcb341849bcb25f0ed0fff6e3de0213571401dc3c457",
+    "setupaod.f90": "767ffc1674f9bafa1638fce9e8e27ba065db32b19fd0524f42ec9acf3b0a9a6a",
+    "radiance_mod.f90": "a748be9d0e0a25a57933dcef1678068210d50d68ba36872f70e15468e5737d23",
+    "crtm_interface.f90": "256d900c1e37547401d0b23ca9b05d0cd8a9f999adf8260a4f05e7dcf54c4464",
+    "read_grid_aod.f90": "c5d907e020d7a88cf1bbed857d8b74f617325221003b111648a7190fafbd7cc7",
+    "read_aerosol.f90": "0336254d130c07a9ea372956ecd9113183985005f336c62dc056dd207dd52009",
+    "read_obs.F90": "59a6214656058450a28d0c515f884600e935976be6e175caadb095f740404ca2"
+  },
+  "executable_sha256": "1e0ad1dac6d3bf27818ba1f47d49de54905d6d9a0d5c3812429197b4c4f5ac50",
+  "original_build_unchanged": true,
+  "gnu_overlay_unit_tests_passed": 7,
+  "synthetic_success_cases": {
+    "cf": {
+      "reader_counts": [
+        12,
+        3,
+        1,
+        1,
+        1,
+        6
+      ],
+      "source_sigma_time_wavelength_roundtrip": true,
+      "nontrivial_aerosol_update": true,
+      "all_aerosols_finite_nonnegative": true,
+      "source_hashes_unchanged": true,
+      "analysis_sha256": "1e7f1307d25f06fda60d09cdcb68458358a90933f496f0a999a48208e0b7505b",
+      "gsi_meteorological_writeback_variables": [
+        "MU",
+        "T"
+      ],
+      "weighted_residual_sum_initial": 61.07179257089716,
+      "weighted_residual_sum_final": 38.85206039182595
+    },
+    "cams": {
+      "reader_counts": [
+        12,
+        3,
+        1,
+        1,
+        1,
+        6
+      ],
+      "source_sigma_time_wavelength_roundtrip": true,
+      "nontrivial_aerosol_update": true,
+      "all_aerosols_finite_nonnegative": true,
+      "source_hashes_unchanged": true,
+      "analysis_sha256": "1e7f1307d25f06fda60d09cdcb68458358a90933f496f0a999a48208e0b7505b",
+      "gsi_meteorological_writeback_variables": [
+        "MU",
+        "T"
+      ],
+      "weighted_residual_sum_initial": 61.07179257089716,
+      "weighted_residual_sum_final": 38.85206039182595
+    },
+    "maiac": {
+      "reader_counts": [
+        12,
+        3,
+        1,
+        1,
+        1,
+        6
+      ],
+      "source_sigma_time_wavelength_roundtrip": true,
+      "nontrivial_aerosol_update": true,
+      "all_aerosols_finite_nonnegative": true,
+      "source_hashes_unchanged": true,
+      "analysis_sha256": "1e7f1307d25f06fda60d09cdcb68458358a90933f496f0a999a48208e0b7505b",
+      "gsi_meteorological_writeback_variables": [
+        "MU",
+        "T"
+      ],
+      "weighted_residual_sum_initial": 61.07179257089716,
+      "weighted_residual_sum_final": 38.85206039182595
+    },
+    "cf-sigma2": {
+      "reader_counts": [
+        12,
+        3,
+        1,
+        1,
+        1,
+        6
+      ],
+      "source_sigma_time_wavelength_roundtrip": true,
+      "nontrivial_aerosol_update": true,
+      "all_aerosols_finite_nonnegative": true,
+      "source_hashes_unchanged": true,
+      "analysis_sha256": "4186a389c6c4c78a52413cf64e0d05a238c5e9a5f6d317e844a64affbf939c5c",
+      "gsi_meteorological_writeback_variables": [
+        "MU",
+        "T"
+      ],
+      "weighted_residual_sum_initial": 15.26794814272429,
+      "weighted_residual_sum_final": 13.452957463894705
+    }
+  },
+  "source_label_neutrality_bit_identical": true,
+  "sigma_doubled_inverse_variance_ratios": [
+    0.25,
+    0.25,
+    0.25
+  ],
+  "negative_cases": {
+    "units": {
+      "expected_rejection_verified": true,
+      "source_hashes_unchanged": true,
+      "background_changed": false
+    },
+    "source_mismatch": {
+      "expected_rejection_verified": true,
+      "source_hashes_unchanged": true,
+      "background_changed": false
+    },
+    "wavelength": {
+      "expected_rejection_verified": true,
+      "source_hashes_unchanged": true,
+      "background_changed": false
+    },
+    "real_gate": {
+      "expected_rejection_verified": true,
+      "source_hashes_unchanged": true,
+      "background_changed": false
+    },
+    "packed": {
+      "expected_rejection_verified": true,
+      "source_hashes_unchanged": true,
+      "background_changed": false
+    },
+    "floating_qc": {
+      "expected_rejection_verified": true,
+      "source_hashes_unchanged": true,
+      "background_changed": false
+    },
+    "unsigned": {
+      "expected_rejection_verified": true,
+      "source_hashes_unchanged": true,
+      "background_changed": false
+    },
+    "pilot_flag": {
+      "expected_rejection_verified": true,
+      "source_hashes_unchanged": true,
+      "background_changed": false
+    }
+  },
+  "optics_test": {
+    "synthetic_only": true,
+    "passed": true,
+    "max_relative_error": 1.7760666601787271e-09,
+    "source_sha256": "f6406baa82206b6e6eeec9f7f5a6563ff8fdf0fc6109238cc70568ceb9d874c6"
+  },
+  "scientific_validation_passed": false,
+  "limitations": [
+    "Synthetic profiles and three artificial accepted observations are not scientific skill validation.",
+    "Uses prebuilt local dependency libraries, not a fresh build of every dependency.",
+    "Only GNU serial-OpenMP-mode regional GOCART 3D-Var and exact pinned sources tested.",
+    "Raw GSI meteorological writeback must not be transferred wholesale to WRF."
+  ]
+}

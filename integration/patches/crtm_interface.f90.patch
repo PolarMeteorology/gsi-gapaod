@@ -1,0 +1,88 @@
+--- a/crtm_interface.f90
++++ b/crtm_interface.f90
+@@ -1290,7 +1290,7 @@
+         endif
+ 
+ !       skip loading surface structure if obstype is modis_aod
+-        if (trim(obstype) /= 'modis_aod') then
++        if (trim(obstype) /= 'modis_aod' .and. trim(obstype) /= 'grid_aod') then
+ 
+ !       Load surface structure
+ 
+@@ -1412,7 +1412,7 @@
+ !       skip loading geometry structure if obstype is modis_aod
+ !       iscan_ang,ilzen_ang,ilazi_ang are not available in the modis aod bufr file
+ !       also, geometryinfo is not needed in crtm aod calculation
+-        if ( trim(obstype) /= 'modis_aod' ) then
++        if (trim(obstype) /= 'modis_aod' .and. trim(obstype) /= 'grid_aod') then
+            panglr = data_s(iscan_ang)
+            if(obstype == 'goes_img' .or. obstype == 'seviri')panglr = zero
+            geometryinfo(1)%sensor_zenith_angle = abs(data_s(ilzen_ang)*rad2deg) ! local zenith angle
+@@ -1483,7 +1483,7 @@
+               rtsolution_k_clr(i,1)%brightness_temperature = one
+            end if
+ 
+-           if (trim(obstype) /= 'modis_aod')then
++           if (trim(obstype) /= 'modis_aod' .and. trim(obstype) /= 'grid_aod')then
+ 
+ !        Pass CRTM array of tb for surface emissiviy calculations
+            if ( channelinfo(1)%sensor_type == crtm_microwave_sensor .and. & 
+@@ -1702,6 +1702,16 @@
+        enddo
+     endif
+     do k=1,nsig
++        ! Restore the saturation-humidity interpolation present in NCAR GSI.
++        ! Legacy DTC code used an uninitialized qs array here.
++        qs(k) = (gesqsat(ix ,iy ,k,itsig )*w00+ &
++                 gesqsat(ixp,iy ,k,itsig )*w10+ &
++                 gesqsat(ix ,iyp,k,itsig )*w01+ &
++                 gesqsat(ixp,iyp,k,itsig )*w11)*dtsig + &
++                (gesqsat(ix ,iy ,k,itsigp)*w00+ &
++                 gesqsat(ixp,iy ,k,itsigp)*w10+ &
++                 gesqsat(ix ,iyp,k,itsigp)*w01+ &
++                 gesqsat(ixp,iyp,k,itsigp)*w11)*dtsigp
+         rh(k) = q(k)/qs(k)
+     end do
+   endif
+@@ -1832,7 +1842,7 @@
+ 
+ 
+   error_status = 0
+-  if ( trim(obstype) /= 'modis_aod' ) then
++  if (trim(obstype) /= 'modis_aod' .and. trim(obstype) /= 'grid_aod') then
+      error_status = crtm_k_matrix(atmosphere,surface,rtsolution_k,&
+         geometryinfo,channelinfo(sensorindex:sensorindex),atmosphere_k,&
+         surface_k,rtsolution,options=options)
+@@ -1845,6 +1855,12 @@
+            surface_k_clr,rtsolution_clr,options=options)
+      end if
+   else
++     ! AOD is the sum of layer optical depths. Seed its K calculation with
++     ! d(sum(tau))/d(tau_k)=1 on EVERY call: CRTM may consume adjoint inputs.
++     ! The legacy radiance-only initialization above excludes modis_aod.
++     do i=1,nchanl
++        rtsolution_k(i,1)%layer_optical_depth = one
++     enddo
+      error_status = crtm_aod_k(atmosphere,rtsolution_k,&
+         channelinfo(sensorindex:sensorindex),rtsolution,atmosphere_k)
+   end if
+@@ -1877,7 +1893,7 @@
+      end if
+   endif 
+ 
+-  if (trim(obstype) /= 'modis_aod' ) then
++  if (trim(obstype) /= 'modis_aod' .and. trim(obstype) /= 'grid_aod') then
+ ! Secant of satellite zenith angle
+ 
+     secant_term = one/cos(data_s(ilzen_ang))
+@@ -2060,8 +2076,8 @@
+            do ii=1,n_aerosols_jac_wk
+               if ( n_aerosols_jac_wk > n_aerosols_fwd_wk .and. ii == indx_p25 ) then
+                  jaero(kk,i,ii) = jaero(kk,i,ii) + &
+-                                  (0.5_r_kind*(0.78_r_kind*atmosphere_k(i,1)%aerosol(indx_dust1)%concentration(k) + &
+-                                               0.22_r_kind*atmosphere_k(i,1)%aerosol(indx_dust2)%concentration(k)) )
++                                  (0.78_r_kind*atmosphere_k(i,1)%aerosol(indx_dust1)%concentration(k) + &
++                                   0.22_r_kind*atmosphere_k(i,1)%aerosol(indx_dust2)%concentration(k))
+               else
+                  jaero(kk,i,ii) = jaero(kk,i,ii) + atmosphere_k(i,1)%aerosol(ii)%concentration(k)
+               endif

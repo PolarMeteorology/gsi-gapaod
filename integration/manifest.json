@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "upstream": "DTC comGSIv3.7_EnKFv1.3",
+  "crtm_version": "v2.3.0",
+  "legacy_crtm_target_name": "crtm_v2.2.3",
+  "baseline_sha256": {
+    "read_obs.F90": "4ef7ac728c1644f763ff66e07f1fa77acdaa6050ca782b4897286f268dc68f28",
+    "read_aerosol.f90": "5788a103b2947cff0a5b1646a9fa1f394afa6ea931c7490bb71692f4af9c8d69",
+    "setupaod.f90": "30f5d9650e2701e7fa35a063129a15e112a18f2200a168498b55e0bbba0846a8",
+    "crtm_interface.f90": "6fa783516d1f2b9cf5679816afce66924600ca1ed461ced7d0415fb55e63847a",
+    "radiance_mod.f90": "c1c8a5ff72acb8344b589914eb4549c188b71988293938231c714921dc7f3c41"
+  },
+  "patched_sha256": {
+    "read_obs.F90": "59a6214656058450a28d0c515f884600e935976be6e175caadb095f740404ca2",
+    "read_aerosol.f90": "0336254d130c07a9ea372956ecd9113183985005f336c62dc056dd207dd52009",
+    "setupaod.f90": "767ffc1674f9bafa1638fce9e8e27ba065db32b19fd0524f42ec9acf3b0a9a6a",
+    "crtm_interface.f90": "256d900c1e37547401d0b23ca9b05d0cd8a9f999adf8260a4f05e7dcf54c4464",
+    "radiance_mod.f90": "a748be9d0e0a25a57933dcef1678068210d50d68ba36872f70e15468e5737d23"
+  },
+  "patches": {
+    "read_obs.F90": {
+      "path": "integration/patches/read_obs.F90.patch",
+      "sha256": "f0232a65c01f6dad5c13d81d91348e61830248c7544efd88c85dbf7e6f1a8102"
+    },
+    "read_aerosol.f90": {
+      "path": "integration/patches/read_aerosol.f90.patch",
+      "sha256": "6e61d0d292ca6528a79fc086f03c7be7ceecedfe49c77cdfdd5a702161ce48eb"
+    },
+    "setupaod.f90": {
+      "path": "integration/patches/setupaod.f90.patch",
+      "sha256": "48dac2786a4a82afec5ab1660708283c1903d28b8fd9cd714cbb727cceaadedd"
+    },
+    "crtm_interface.f90": {
+      "path": "integration/patches/crtm_interface.f90.patch",
+      "sha256": "40b438ce6a46de50b23f0e59a99fd15d733169a7b89425c1db502c27c0c2ce7d"
+    },
+    "radiance_mod.f90": {
+      "path": "integration/patches/radiance_mod.f90.patch",
+      "sha256": "20c7bbc4ce36206bd490c5ba0b3604e988acc5dd2318d6e876c2f976f71c46b5"
+    }
+  },
+  "additions": {
+    "read_grid_aod.f90": {
+      "path": "integration/fortran/read_grid_aod.f90",
+      "sha256": "c5d907e020d7a88cf1bbed857d8b74f617325221003b111648a7190fafbd7cc7"
+    },
+    "grid_aod_spectral.f90": {
+      "path": "integration/fortran/grid_aod_spectral.f90",
+      "sha256": "20d4c8aea488254d67fefcb341849bcb25f0ed0fff6e3de0213571401dc3c457"
+    }
+  },
+  "scope": "Isolated source overlay and relink; not a from-scratch GSI build",
+  "historical_source_checks_passed": true,
+  "upstream_guards": {
+    "libsrc/crtm/CRTM_Version.inc": "45d2ceb3a372f0e5bc843e0f14efa78380f8f70f657cef1c67da25a057e1be13",
+    "src/set_crtm_aerosolmod.f90": "33ffb241a9569aec26909893e8472b247cbbe91f3c9a8c5eb3c0f8002a9929ca",
+    "src/stub_set_crtm_aerosol.f90": "bbd467ff4b0a2d76a3ddc6e2b510ff865f41acddd6bb2b6663b0dd3c42e8fafa"
+  },
+  "optional_tests": {
+    "test_gocart_550_k.f90": {
+      "path": "integration/tests/test_gocart_550_k.f90",
+      "sha256": "f6406baa82206b6e6eeec9f7f5a6563ff8fdf0fc6109238cc70568ceb9d874c6"
+    }
+  }
+}

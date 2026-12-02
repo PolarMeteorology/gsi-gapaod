@@ -1,0 +1,12 @@
+--- a/read_obs.F90
++++ b/read_obs.F90
+@@ -178,6 +178,9 @@
+   if(trim(dtype) == 'tcp' .or. trim(filename) == 'tldplrso')return
+   if(trim(filename) == 'mitmdat' .or. trim(filename) == 'mxtmdat')return
+   if(trim(filename) == 'satmar')return
++  ! grid_aod is NetCDF, not BUFR. Its dedicated reader validates all
++  ! metadata, dates, product identity, values and uncertainties.
++  if(trim(dtype) == 'grid_aod')return
+ 
+ ! Use routine as usual
+   if(lexist)then

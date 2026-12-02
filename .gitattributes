@@ -1,0 +1,2 @@
+# Exact upstream patch context must retain whitespace to preserve pinned hashes.
+integration/patches/*.patch -whitespace

@@ -1,0 +1,14 @@
+--- a/read_aerosol.f90
++++ b/read_aerosol.f90
+@@ -154,6 +154,11 @@
+ 
+ !**************************************************************************
+ ! Set constants.  Initialize variables
++  if (trim(obstype)=='grid_aod') then
++     call read_grid_aod(nread,ndata,nodata,jsatid,infile,gstime,lunout, &
++          obstype,twind,sis,ithin,mype_root,mype_sub,npe_sub,nobs)
++     return
++  endif
+   rsat=999._r_kind
+   ! output position of LON and LAT
+   ilon=3

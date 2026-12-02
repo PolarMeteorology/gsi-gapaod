@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the exact software release and cite upstream models and data products separately."
+type: software
+title: "GSI-GapAOD: source-aware gridded AOD integration and diagnostics for GSI–WRF-Chem"
+authors:
+  - family-names: "Kara"
+    given-names: "Yiğitalp"
+version: 0.1.0a1
+date-released: 2026-12-02
+repository-code: "https://github.com/PolarMeteorology/gsi-gapaod"
+url: "https://github.com/PolarMeteorology/gsi-gapaod"
+license: BSD-3-Clause
+keywords:
+  - aerosol optical depth
+  - data assimilation
+  - GSI
+  - WRF-Chem
+  - gap-filled AOD
+abstract: >-
+  Research prototype for explicit gridded AOD observation staging, a pinned
+  GSI/CRTM integration overlay, availability-conditioned departure diagnostics,
+  and guarded aerosol-only restart transfer. It is not a new 3DVar solver.
